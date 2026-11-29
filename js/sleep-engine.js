@@ -13,14 +13,14 @@ if(n<=18)return {min:8,max:10,source:"AASM"};
 return {min:7,max:9,source:"AASM adult minimum plus athlete-planning range"};
 }
 function sleepValue(v){
-if(v==null||v==="")return null;
+if(v==null||(typeof v==="string"&&v.trim()==="")||typeof v==="boolean")return null;
 var n=Number(v);
 return Number.isFinite(n)&&n>=0&&n<=24?n:null;
 }
 function summarise(checkins,from,to,min,max){
 var list=Array.isArray(checkins)?checkins:[],target=Number.isFinite(Number(min))&&min!=null&&min!==""&&Number.isFinite(Number(max))&&max!=null&&max!==""&&Number(min)<Number(max),recorded=[];
 list.forEach(function(c){
-if(!c||typeof c.date!=="string"||(from&&c.date<from)||(to&&c.date>to))return;
+if(!c||typeof c.date!=="string"||!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(c.date)||(from&&c.date<from)||(to&&c.date>to))return;
 var v=sleepValue(c.sleepHours);
 if(v!==null)recorded.push({date:c.date,hours:v});
 });
