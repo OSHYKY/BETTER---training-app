@@ -19,7 +19,7 @@ assert.equal(r.recorded,1);assert.equal(r.average,0);assert.equal(r.percentage,0
 });
 test("target boundaries are inclusive",()=>{
 const r=sleep.summarise([{date:"2026-11-01",sleepHours:8},{date:"2026-11-02",sleepHours:10},{date:"2026-11-03",sleepHours:7.75}],"2026-11-01","2026-11-03",8,10);
-assert.equal(r.within,2);assert.equal(r.percentage,200/3);
+assert.equal(r.within,2);assert.ok(Math.abs(r.percentage-(200/3))<1e-9);
 });
 test("average and percentage use only valid recorded values in selected period",()=>{
 const r=sleep.summarise([{date:"2026-10-31",sleepHours:9},{date:"2026-11-01",sleepHours:8},{date:"2026-11-02",sleepHours:6},{date:"2026-11-03",sleepHours:24.5}],"2026-11-01","2026-11-03",8,10);
