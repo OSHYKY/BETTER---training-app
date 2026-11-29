@@ -4,3 +4,24 @@
 .habit-panel .section-head{margin:0 0 12px}.habit-list{display:grid;gap:7px;margin:10px 0}.habit-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:#101719;border:1px solid var(--line);border-radius:9px}.habit-row label{display:flex;align-items:center;gap:10px;cursor:pointer;flex:1}.habit-row input{width:18px;height:18px;accent-color:var(--lime)}.habit-row input:checked+span{color:var(--muted);text-decoration:line-through}.habit-remove{border:0;background:transparent;color:var(--muted);font-size:20px;padding:2px 8px}.habit-add{display:flex;gap:8px;margin:12px 0}.habit-add input{flex:1;min-width:0}.analytics-controls{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin:10px 0 18px;color:var(--muted);font-size:12px}.analytics-controls select{min-width:120px}@media(max-width:520px){.habit-add{flex-direction:column}.analytics-controls{justify-content:flex-start}}
 
 .calendar-session[draggable="true"]{cursor:grab}.review-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.review-grid>div{background:#101719;border:1px solid var(--line);border-radius:9px;padding:12px}.review-grid b,.review-grid small{display:block}.review-grid b{font-size:22px;color:var(--lime)}.review-grid small{font-size:11px}@media(max-width:600px){.review-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Usability and accessibility refinements */
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+button,.tab,.habit-remove{min-height:40px}
+input,select,textarea{font:inherit}
+.tabs{scrollbar-width:thin;scroll-snap-type:x proximity}
+.tab{scroll-snap-align:start}
+.analytics-controls{position:sticky;top:0;z-index:5;padding:10px 0;background:var(--bg)}
+@media(max-width:760px){
+ .shell{width:min(100% - 24px,1100px)}
+ .topbar{justify-content:flex-start}
+ .brand{margin-right:auto}
+ #saveState{order:2}
+ .top-link{padding:8px 4px}
+ .tabs{position:sticky;top:0;z-index:10;background:rgba(11,14,16,.96);backdrop-filter:blur(10px);padding:8px 0;border-bottom:1px solid var(--line)}
+ .tab{padding:10px 12px;min-height:44px}
+ .metrics article{padding:13px}
+ .panel{padding:15px}
+ .week-nav button{min-height:44px}
+ .habit-row{min-height:48px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
