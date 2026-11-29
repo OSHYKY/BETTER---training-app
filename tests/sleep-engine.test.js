@@ -33,3 +33,12 @@ test("training demand changes advice without changing age-based range",()=>{
 assert.deepEqual(sleep.suggestedRange(16),sleep.suggestedRange(16));
 assert.ok(sleep.tips({age:16,trainingDemand:"ambitious"}).some(x=>x.includes("no validated fixed extra-hours formula")));
 });
+
+test("whitespace and non-numeric values are treated as missing",()=>{
+const r=sleep.summarise([{date:"2026-11-01",sleepHours:" "},{date:"2026-11-02",sleepHours:true},{date:"2026-11-03",sleepHours:"not a number"}],"2026-11-01","2026-11-03",8,10);
+assert.equal(r.recorded,0);assert.equal(r.average,null);assert.equal(r.percentage,null);
+});
+test("invalid date strings are ignored",()=>{
+const r=sleep.summarise([{date:"not-a-date",sleepHours:9},{date:"2026-11-01",sleepHours:8}],"2026-11-01","2026-11-02",8,10);
+assert.equal(r.recorded,1);assert.equal(r.average,8);
+});
