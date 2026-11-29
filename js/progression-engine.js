@@ -1,5 +1,5 @@
 (function(root){"use strict";
-function validDate(v){if(typeof v!=="string"||!/^\\d{4}-\\d{2}-\\d{2}$/.test(v))return NaN;var n=Date.parse(v+"T00:00:00Z");return Number.isFinite(n)?n:NaN;}
+function validDate(v){if(typeof v!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(v))return NaN;var n=Date.parse(v+"T00:00:00Z");return Number.isFinite(n)?n:NaN;}
 function category(v){var s=String(v||"").toLowerCase();if(s==="strength"||s==="gym"||s.indexOf("resistance")>=0)return "strength";if(s==="cycling"||s==="bike"||s==="mountain biking")return "cycling";if(s==="intervals"||s.indexOf("interval")>=0)return "intervals";if(s==="running"||s==="run")return "running";if(s==="swimming"||s==="water polo"||s==="football")return s;return s||"other";}
 function isActual(s){return s.actualRecorded===true||(s.kind==="logged"&&!s.plannedId&&s.estimated!==true);}
 function review(data,todayISO){var now=validDate(todayISO),sessions=Array.isArray(data.sessions)?data.sessions:[],checkins=Array.isArray(data.checkins)?data.checkins:[],plan=data.plan||{};if(!Number.isFinite(now))return {status:"Baseline needed",title:"Build a reliable baseline",message:"Use a valid date and record completed sessions to begin progression guidance.",reason:"The review date is invalid.",action:"Log actual sessions with duration and session RPE."};
