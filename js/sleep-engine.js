@@ -20,7 +20,7 @@ return Number.isFinite(n)&&n>=0&&n<=24?n:null;
 function summarise(checkins,from,to,min,max){
 var list=Array.isArray(checkins)?checkins:[],target=Number.isFinite(Number(min))&&min!=null&&min!==""&&Number.isFinite(Number(max))&&max!=null&&max!==""&&Number(min)<Number(max),recorded=[];
 list.forEach(function(c){
-if(!c||typeof c.date!=="string"||!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(c.date)||(from&&c.date<from)||(to&&c.date>to))return;
+if(!c||typeof c.date!=="string"||!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(c.date)||(from&&c.date<from)||(to&&c.date>to))return;var parsedDate=new Date(c.date+"T00:00:00Z");if(!Number.isFinite(parsedDate.getTime())||parsedDate.toISOString().slice(0,10)!==c.date)return;
 var v=sleepValue(c.sleepHours);
 if(v!==null)recorded.push({date:c.date,hours:v});
 });
