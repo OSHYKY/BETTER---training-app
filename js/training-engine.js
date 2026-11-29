@@ -1,6 +1,6 @@
 (function(root){
 "use strict";
-function day(value){var p=String(value||"").split("-").map(Number);return p.length===3?Date.UTC(p[0],p[1]-1,p[2]):NaN;}
+function day(value){if(typeof value!=="string"||!/^\\d{4}-\\d{2}-\\d{2}$/.test(value))return NaN;var p=value.split("-").map(Number);if(p[0]<1000)return NaN;var n=Date.UTC(p[0],p[1]-1,p[2]);var d=new Date(n);return d.getUTCFullYear()===p[0]&&d.getUTCMonth()===p[1]-1&&d.getUTCDate()===p[2]?n:NaN;}
 function score(s){var rawMinutes=s.minutes==null?s.duration:s.minutes,rawRpe=s.rpe==null?5:s.rpe,minutes=Number(rawMinutes),rpe=Number(rawRpe);if(!Number.isFinite(minutes)||!Number.isFinite(rpe))return 0;return Math.max(0,minutes)*Math.max(1,Math.min(10,rpe));}
 function analyse(data,todayISO){
  var now=day(todayISO),sessions=Array.isArray(data.sessions)?data.sessions:[],checkins=Array.isArray(data.checkins)?data.checkins:[],plan=data.plan||{};
