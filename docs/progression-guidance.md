@@ -10,7 +10,7 @@ Transparent, conservative decision support for the next training step. It is not
 - Session type, so unrelated sports are not compared.
 
 ## Decision rules
-1. A check-in with at least two low indicators (fatigue >=4/5, sleep quality <=2/5, leg freshness <=2/5) takes priority: do not progress.
+1. Require a recovery check-in within the last three calendar days before suggesting progression. Missing recovery data blocks progression. A check-in with at least two low indicators (fatigue >=4/5, sleep quality <=2/5, leg freshness <=2/5) takes priority: do not progress.
 2. Require at least three actual, comparable sessions in the previous six weeks. This is a conservative software rule, not a validated scientific cut-off.
 3. Require planned-versus-actual RPE feedback for each of the latest two comparable sessions before suggesting progression; stale feedback cannot justify a new increase.
 4. If at least two comparisons show actual RPE at least two points above planned RPE, hold progression and review workload.
