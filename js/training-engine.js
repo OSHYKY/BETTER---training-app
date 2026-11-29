@@ -1,7 +1,7 @@
 (function(root){
 "use strict";
 function day(value){var p=String(value||"").split("-").map(Number);return p.length===3?Date.UTC(p[0],p[1]-1,p[2]):NaN;}
-function score(s){return Math.max(0,Number(s.minutes||s.duration||0))*Math.max(1,Math.min(10,Number(s.rpe||5)));}
+function score(s){var rawMinutes=s.minutes==null?s.duration:s.minutes,rawRpe=s.rpe==null?5:s.rpe,minutes=Number(rawMinutes),rpe=Number(rawRpe);if(!Number.isFinite(minutes)||!Number.isFinite(rpe))return 0;return Math.max(0,minutes)*Math.max(1,Math.min(10,rpe));}
 function analyse(data,todayISO){
  var now=day(todayISO),sessions=Array.isArray(data.sessions)?data.sessions:[],checkins=Array.isArray(data.checkins)?data.checkins:[],plan=data.plan||{};
  var valid=sessions.filter(function(s){var d=day(s.date);return Number.isFinite(d)&&d<=now&&d>=now-27*86400000;});
