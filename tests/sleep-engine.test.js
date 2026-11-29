@@ -42,3 +42,8 @@ test("invalid date strings are ignored",()=>{
 const r=sleep.summarise([{date:"not-a-date",sleepHours:9},{date:"2026-11-01",sleepHours:8}],"2026-11-01","2026-11-02",8,10);
 assert.equal(r.recorded,1);assert.equal(r.average,8);
 });
+
+test("impossible calendar dates are ignored",()=>{
+const r=sleep.summarise([{date:"2026-02-31",sleepHours:9},{date:"2026-03-01",sleepHours:8}],"2026-02-01","2026-03-31",8,10);
+assert.equal(r.recorded,1);assert.equal(r.average,8);
+});
