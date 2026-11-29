@@ -1,0 +1,12 @@
+"use strict";
+const test=require("node:test");const assert=require("node:assert/strict");const engine=require("../js/progression-engine.js");const today="2026-11-29";
+function fixture(){return {sessions:[],checkins:[],plan:{}};}function addThree(d,type="Cycling",planned=5,actual=5){for(let i=0;i<3;i++)d.sessions.push({id:String(i),date:"2026-11-"+String(29-i).padStart(2,"0"),type,minutes:40,rpe:actual,plannedRpe:planned,actualRecorded:true});}
+test("requires three actual comparable sessions",()=>{const d=fixture();d.sessions=[{date:today,type:"Cycling",minutes:30,rpe:4,plannedRpe:4,actualRecorded:true},{date:"2026-11-28",type:"Cycling",minutes:30,rpe:4,plannedRpe:4,actualRecorded:true}];assert.equal(engine.review(d,today).status,"Baseline needed");});
+test("planned-only completion is not progression evidence",()=>{const d=fixture();for(let i=0;i<3;i++)d.sessions.push({date:"2026-11-"+String(29-i).padStart(2,"0"),type:"Cycling",minutes:30,rpe:4,plannedRpe:4,actualRecorded:false});assert.equal(engine.review(d,today).status,"Baseline needed");});
+test("recovery flags override progression",()=>{const d=fixture();addThree(d);d.checkins=[{date:today,fatigue:5,sleep:2,legs:2}];assert.equal(engine.review(d,today).status,"Recovery first");});
+test("repeated harder-than-planned sessions hold progression",()=>{const d=fixture();addThree(d,"Cycling",5,8);assert.equal(engine.review(d,today).status,"Hold progression");});
+test("insufficient planned-versus-actual feedback maintains",()=>{const d=fixture();addThree(d);d.sessions[0].plannedRpe=null;d.sessions[1].plannedRpe=null;assert.equal(engine.review(d,today).status,"More feedback needed");});
+test("two controlled sessions allow cautious sport-specific progression",()=>{const d=fixture();addThree(d,"Cycling",5,5);assert.equal(engine.review(d,today).status,"Progress cautiously");});
+test("strength progression explicitly requires technique confirmation",()=>{const d=fixture();addThree(d,"Strength",5,5);assert.match(engine.review(d,today).message,/technique remains consistent/);});
+test("invalid and future dates are excluded",()=>{const d=fixture();d.sessions=[{date:"bad",type:"Cycling",minutes:30,rpe:4,plannedRpe:4,actualRecorded:true},{date:"2026-12-01",type:"Cycling",minutes:30,rpe:4,plannedRpe:4,actualRecorded:true}];assert.equal(engine.review(d,today).status,"Baseline needed");});
+test("team sports do not get an invented numeric prescription",()=>{const d=fixture();addThree(d,"Football",5,5);assert.match(engine.review(d,today).message,/coach recommends/);});
