@@ -12,3 +12,6 @@ test("strength progression explicitly requires technique confirmation",()=>{cons
 test("invalid and future dates are excluded",()=>{const d=fixture();d.sessions=[{date:"bad",type:"Cycling",minutes:30,rpe:4,plannedRpe:4,actualRecorded:true},{date:"2026-12-01",type:"Cycling",minutes:30,rpe:4,plannedRpe:4,actualRecorded:true}];assert.equal(engine.review(d,today).status,"Baseline needed");});
 test("team sports do not get an invented numeric prescription",()=>{const d=fixture();addThree(d,"Football",5,5);addReadyCheck(d);assert.match(engine.review(d,today).message,/coach recommends/);});
 test("missing recent recovery check-in blocks progression",()=>{const d=fixture();addThree(d);assert.equal(engine.review(d,today).status,"Recovery data needed");});
+
+test("impossible calendar dates cannot count as progression evidence",()=>{const d=fixture();addThree(d);d.sessions[0].date="2026-11-31";addReadyCheck(d);assert.equal(engine.review(d,today).status,"Baseline needed");});
+test("impossible review date returns a safe baseline",()=>{const d=fixture();addThree(d);addReadyCheck(d);const a=engine.review(d,"2026-02-30");assert.equal(a.status,"Baseline needed");assert.equal(a.reason,"The review date is invalid.");});
