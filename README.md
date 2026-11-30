@@ -14,6 +14,8 @@ BETTER is a local-first training planner designed around real-life sport commitm
 - Daily custom habit tracker with per-day completion checkboxes and saved history.
 - Analytics with selectable 7-, 14-, 30- and 90-day graphs for fatigue, sleep duration, sleep quality, leg freshness and daily habit completion, alongside training load and intensity distribution.
 - Descriptive workload trends, transparent daily readiness prompts and an automatic weekly review. These are not validated medical or injury-risk scores.
+- Manual performance benchmark log with date, test, result, unit and notes; BETTER compares only matching test names and units.
+- Progression guidance checks for high-effort fixed sport commitments near the next planned quality session, alongside recent recovery and completed-session feedback.
 - Browser-local storage and JSON backup export/import.
 - Offline app shell through the service worker.
 - Existing interval timer remains available at interval.html.
