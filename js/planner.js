@@ -5,7 +5,7 @@ var KEY="better.training.v1", $=function(id){return document.getElementById(id);
 var today=function(){var d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate());};
 var iso=function(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
 var date=function(s){var a=s.split("-").map(Number);return new Date(a[0],a[1]-1,a[2]);};
-var validISO=function(s){if(typeof s!=="string"||!/^\\d{4}-\\d{2}-\\d{2}$/.test(s))return false;var d=date(s);return Number.isFinite(d.getTime())&&iso(d)===s;};
+var validISO=function(s){if(typeof s!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;var d=date(s);return Number.isFinite(d.getTime())&&iso(d)===s;};
 var plus=function(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x;};
 var monday=function(d){return plus(d,-((d.getDay()+6)%7));};
 var fresh=function(){return {profile:{event:"",eventDate:"",hours:6,days:[1,3,5,6],activities:[]},sessions:[],checkins:[],plan:{},habits:[],habitLogs:{},habitsInitialized:false};};
