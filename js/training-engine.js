@@ -8,11 +8,11 @@ function dailyProjection(data,todayISO,days){
  if(!Number.isFinite(now))return [];
  var output=[];
  for(var i=0;i<count;i++){
-  var dateValue=new Date(now+i*86400000).toISOString().slice(0,10),actual=sessions.filter(function(s){return s.date===dateValue;}),planned=[],seen={};
+  var dateValue=new Date(now+i*86400000).toISOString().slice(0,10),actual=dateValue<=todayISO?sessions.filter(function(s){return s.date===dateValue;}):[],planned=[],seen={};
   Object.keys(plan).forEach(function(k){(Array.isArray(plan[k])?plan[k]:[]).forEach(function(s){if(!s||s.date!==dateValue||s.completed)return;var id=s.id,unique=id||[s.date,s.name,s.kind].join("|");if(id&&sessions.some(function(x){return x.plannedId===id;}))return;if(seen[unique])return;seen[unique]=true;planned.push(s);});});
   var weekday=new Date(now+i*86400000).getUTCDay();
   activities.forEach(function(a){if(!a||Number(a.day)!==weekday||!String(a.name||"").trim())return;var exists=planned.some(function(s){return s.kind==="fixed"&&String(s.name||"").trim().toLowerCase()===String(a.name).trim().toLowerCase();});if(exists)return;var virtual={name:a.name,minutes:Number(a.minutes)||60,rpe:Number(a.rpe)||6,kind:"fixed"};planned.push(virtual);});
-  var actualLoad=actual.reduce(function(n,s){return n+score(s);},0),scheduledLoad=planned.reduce(function(n,s){return n+score(s);},0),actualMinutes=actual.reduce(function(n,s){return n+Number(s.minutes==null?s.duration: s.minutes||0);},0),scheduledMinutes=planned.reduce(function(n,s){return n+Number(s.minutes==null?s.duration:s.minutes||0);},0);
+  var actualLoad=actual.reduce(function(n,s){return n+score(s);},0),scheduledLoad=planned.reduce(function(n,s){return n+score(s);},0),actualMinutes=actual.reduce(function(n,s){return n+Number(s.minutes==null?(s.duration||0):s.minutes);},0),scheduledMinutes=planned.reduce(function(n,s){return n+Number(s.minutes==null?(s.duration||0):s.minutes);},0);
   output.push({date:dateValue,weekday:new Date(now+i*86400000).toLocaleDateString("en-GB",{weekday:"short",timeZone:"UTC"}),actualLoad:Math.round(actualLoad),scheduledLoad:Math.round(scheduledLoad),projectedLoad:Math.round(actualLoad+scheduledLoad),actualCount:actual.length,scheduledCount:planned.length,actualMinutes:Math.round(actualMinutes),scheduledMinutes:Math.round(scheduledMinutes),scheduledNames:planned.map(function(s){return s.name||"Scheduled activity";})});
  }
  return output;
