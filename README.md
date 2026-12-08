@@ -12,7 +12,7 @@ BETTER is a local-first training planner designed around real-life sport commitm
 - Session logging with duration, perceived effort (RPE), notes and planned-versus-actual feedback.
 - Recovery check-ins for fatigue, sleep quality, leg freshness and actual sleep duration in hours.
 - Daily custom habit tracker with per-day completion checkboxes and saved history.
-- Analytics with selectable 7-, 14-, 30- and 90-day graphs for fatigue, sleep duration, sleep quality, leg freshness and daily habit completion, alongside training load and intensity distribution.
+- Analytics with selectable 7-, 14-, 30- and 90-day recovery graphs, plus weekly training-load bars that separate completed load from remaining pre-programmed activities and RPE-band counts that distinguish actual from planned sessions.
 - Descriptive workload trends, transparent daily readiness prompts and an automatic weekly review. These are not validated medical or injury-risk scores.
 - Manual performance benchmark log with date, test, result, unit and notes; BETTER compares only matching test names and units.
 - Progression guidance checks for high-effort fixed sport commitments near the next planned quality session, alongside recent recovery and completed-session feedback.
@@ -30,7 +30,7 @@ BETTER stores training data in this browser's local storage. There is no Strava 
 
 ## Training intelligence
 
-- Session load is estimated as duration in minutes multiplied by session RPE.
+- Session load is estimated as duration in minutes multiplied by session RPE. Weekly analytics show completed load separately from remaining scheduled load; pre-programmed activities contribute estimated duration × planned RPE until completed and recorded with actual effort.
 - Recovery prompts use self-reported fatigue, sleep and leg-freshness check-ins alongside recent logged workload.
 - A recovery adjustment is user-triggered, reduces only the next uncompleted quality session by 20%, and can be reversed.
 - Marking a planned activity complete without entering actual effort records estimated load; editing a completed activity with actual duration/RPE records explicit feedback.
