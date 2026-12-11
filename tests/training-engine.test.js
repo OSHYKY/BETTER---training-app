@@ -45,3 +45,7 @@ test("daily projection does not double count a fixed plan item against a manual 
 test("event phases include a post-event recovery week when the next race is not imminent",()=>{const events=[{date:"2026-11-20",name:"Race 1"},{date:"2027-01-10",name:"Race 2"}];assert.equal(engine.eventPhase(events,"2026-11-23"),"Post-event");assert.equal(engine.eventPhase(events,"2026-11-30"),"Specific build");});
 test("event phase prioritises an imminent race over a recent previous event",()=>{const events=[{date:"2026-11-20",name:"Race 1"},{date:"2026-11-29",name:"Race 2"}];assert.equal(engine.eventPhase(events,"2026-11-23"),"Race week");});
 test("event phase ignores impossible dates and safely handles invalid review dates",()=>{assert.equal(engine.eventPhase([{date:"2026-02-30",name:"Invalid"}],"2026-02-23"),"Base building");assert.equal(engine.eventPhase([{date:"2026-03-01",name:"Race"}],"2026-02-30"),"Base building");});
+
+test("daily training budget subtracts fixed commitments and divides remaining time across available training days",()=>{assert.equal(engine.dailyTrainingBudget(6,[{minutes:60},{minutes:90}],[1,3,5]),70);});
+test("daily training budget never invents minimum sessions beyond the weekly time budget",()=>{assert.equal(engine.dailyTrainingBudget(1,[],[1,2,3,4]),15);assert.equal(engine.dailyTrainingBudget(2,[{minutes:120}],[1,3]),0);assert.equal(engine.dailyTrainingBudget(6,[],[]),0);});
+test("daily training budget uses a safe default for missing fixed-activity duration",()=>{assert.equal(engine.dailyTrainingBudget(3,[{minutes:null}],[1,2]),60);});
