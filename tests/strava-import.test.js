@@ -1,0 +1,13 @@
+"use strict";
+const test=require("node:test");
+const assert=require("node:assert/strict");
+const importer=require("../js/strava-import.js");
+test("parses quoted commas and maps Strava ride types",()=>{const csv='Activity Date,Activity Name,Activity Type,Moving Time\n2026-12-10 09:00:00,"Arthur Seat, laps",MountainBikeRide,3600';const a=importer.parse(csv,5,[]);assert.equal(a.records.length,1);assert.equal(a.records[0].name,"Arthur Seat, laps");assert.equal(a.records[0].type,"Cycling");assert.equal(a.records[0].minutes,60);});
+test("imports RPE as estimated, not actual session feedback",()=>{const a=importer.parse("Activity Date,Activity Name,Activity Type,Moving Time\n2026-12-10,Ride,Ride,1800",6,[]);assert.equal(a.records[0].rpe,6);assert.equal(a.records[0].estimated,true);assert.equal(a.records[0].actualRecorded,false);assert.match(a.records[0].notes,/estimate/);});
+test("prefers moving time and falls back to elapsed time",()=>{const a=importer.parse("Activity Date,Activity Name,Activity Type,Moving Time,Elapsed Time\n2026-12-10,Ride,Ride,1800,2400\n2026-12-11,Run,Run,,3600",5,[]);assert.deepEqual(a.records.map(x=>x.minutes),[30,60]);});
+test("deduplicates against existing sessions and within the import file",()=>{const existing=[{date:"2026-12-10",name:"Ride",minutes:30}];const a=importer.parse("Activity Date,Activity Name,Activity Type,Moving Time\n2026-12-10,Ride,Ride,1800\n2026-12-10,Ride,Ride,1800\n2026-12-11,Run,Run,1800",5,existing);assert.equal(a.records.length,1);assert.equal(a.duplicates,2);});
+test("reports missing required headers without importing",()=>{const a=importer.parse("Date,Title,Time\n2026-12-10,Ride,1800",5,[]);assert.equal(a.records.length,0);assert.match(a.error,/Required columns/);});
+test("skips malformed dates, blank names and invalid durations",()=>{const a=importer.parse("Activity Date,Activity Name,Activity Type,Moving Time\nnot-a-date,Ride,Ride,1800\n2026-12-10,,Ride,1800\n2026-12-11,Run,Run,not-time",5,[]);assert.equal(a.skipped,3);assert.equal(a.records.length,0);});
+test("supports hh:mm:ss and mm:ss duration formats",()=>{assert.equal(importer.durationMinutes("01:30:00"),90);assert.equal(importer.durationMinutes("12:30"),12.5);});
+test("rejects an invalid estimated RPE",()=>{const a=importer.parse("Activity Date,Activity Name,Moving Time\n2026-12-10,Ride,1800",11,[]);assert.match(a.error,/RPE/);});
+test("empty export produces a safe result",()=>{const a=importer.parse("Activity Date,Activity Name,Moving Time",5,[]);assert.equal(a.records.length,0);assert.ok(a.error);});
