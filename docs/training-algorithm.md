@@ -6,11 +6,11 @@
 2. Available training days
 3. Weekly training-hour budget
 4. Existing recurring sport and other commitments
-5. Training ambition and (when supplied) age
+5. Training frequency (beginner, intermediate or advanced), training ambition and (when supplied) age
 
-## Weekly time budget
+## Training frequency\n\nTraining frequency is separate from day availability. Beginner, intermediate and advanced settings target two, three and four training days per week respectively, including days occupied by recurring sport or race events. BETTER only adds sessions on selected available days. High-effort fixed activities block the same day and adjacent days from additional training. Race week and post-event recovery are capped at two total training days; taper reduces the selected target by one day (with a minimum of two). These are conservative calendar-planning defaults, not universal training prescriptions.\n\n## Weekly time budget
 
-The planner subtracts the duration of recurring commitments from the weekly hour budget, then divides the remaining minutes across the selected training days that are not already occupied by fixed commitments. It rounds down, so generated training sessions do not exceed the remaining weekly time budget. If fixed commitments use all available hours, no additional training sessions are generated.
+The planner subtracts the duration of recurring commitments from the weekly hour budget, then divides the remaining minutes across the additional training days selected by the frequency setting. It rounds down, so generated training sessions do not exceed the remaining weekly time budget. If fixed commitments use all available hours, no additional training sessions are generated.
 
 BETTER currently places one generated session on each selected day that is not occupied by a fixed commitment, provided there is weekly time budget remaining. This means selecting many available days can produce a high-frequency plan; remove days from the selection or edit the calendar if that does not match the athlete's intended training frequency. Availability and willingness to train should ideally be separate settings in a future planner revision.
 
