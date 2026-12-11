@@ -1,0 +1,16 @@
+"use strict";
+const test=require("node:test");
+const assert=require("node:assert/strict");
+const engine=require("../js/training-intelligence-engine.js");
+const today="2026-12-11";
+function fixture(){return {sessions:[],checkins:[],plan:{}};}
+function addActual(d,n=3){for(let i=0;i<n;i++)d.sessions.push({id:"s"+i,date:"2026-12-"+String(11-i).padStart(2,"0"),type:"Cycling",minutes:45,rpe:5,plannedRpe:5,actualRecorded:true});}
+test("two recent recovery flags recommend recovery and identify next quality session",()=>{const d=fixture();addActual(d);d.checkins=[{date:today,fatigue:5,sleep:2,legs:2}];d.plan={"2026-12-07":[{id:"q1",date:"2026-12-12",type:"Quality",kind:"planned",minutes:60,rpe:8}]};const a=engine.analyse(d,today);assert.equal(a.action,"recover");assert.equal(a.flags,3);assert.equal(a.nextQuality.id,"q1");});
+test("one recovery flag alone does not trigger recovery recommendation",()=>{const d=fixture();addActual(d);d.checkins=[{date:today,fatigue:4,sleep:4,legs:4}];assert.notEqual(engine.analyse(d,today).action,"recover");});
+test("hard fixed sport near quality session recommends rescheduling",()=>{const d=fixture();addActual(d);d.plan={"2026-12-07":[{date:"2026-12-12",type:"Quality",kind:"planned",minutes:60,rpe:8},{date:"2026-12-11",type:"Football",kind:"fixed",minutes:90,rpe:8}]};assert.equal(engine.analyse(d,today).action,"reschedule");});
+test("repeated actual RPE overruns recommend reducing rather than progressing",()=>{const d=fixture();for(let i=0;i<3;i++)d.sessions.push({date:"2026-12-"+String(11-i).padStart(2,"0"),type:"Cycling",minutes:40,rpe:8,plannedRpe:5,actualRecorded:true});assert.equal(engine.analyse(d,today).action,"reduce");});
+test("low planned-session completion recommends simplifying the plan",()=>{const d=fixture();addActual(d);d.plan={"2026-11-30":[0,1,2,3].map(i=>({id:"p"+i,date:"2026-12-0"+(i+1),kind:"planned",completed:i===0,minutes:40,rpe:5}))};const a=engine.analyse(d,today);assert.equal(a.action,"replace");assert.equal(a.metrics.adherence,25);});
+test("recent load spike is identified from actual session history",()=>{const d=fixture();for(let i=0;i<7;i++)d.sessions.push({date:"2026-12-"+String(11-i).padStart(2,"0"),minutes:90,rpe:8,actualRecorded:true});for(let i=0;i<3;i++)d.sessions.push({date:"2026-12-"+String(4-i).padStart(2,"0"),minutes:20,rpe:3,actualRecorded:true});assert.equal(engine.analyse(d,today).action,"reduce");});
+test("future, invalid and planned-only sessions are not counted as actual history",()=>{const d=fixture();d.sessions=[{date:"2026-12-10",minutes:30,rpe:5,actualRecorded:false},{date:"2026-12-12",minutes:30,rpe:5,actualRecorded:true},{date:"bad",minutes:30,rpe:5,actualRecorded:true}];const a=engine.analyse(d,today);assert.equal(a.metrics.sessions,0);assert.equal(a.action,"baseline");});
+test("no warning is not labelled as proof of readiness",()=>{const d=fixture();addActual(d);d.checkins=[{date:today,fatigue:2,sleep:4,legs:4}];const a=engine.analyse(d,today);assert.equal(a.action,"keep");assert.match(a.message,/not trigger a strong reason/);});
+test("invalid review date returns a safe baseline",()=>{const a=engine.analyse(fixture(),"2026-02-30");assert.equal(a.action,"baseline");});
