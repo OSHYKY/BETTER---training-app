@@ -54,3 +54,8 @@ Recommendations are prioritised in this order:
 7. **Build baseline** when there is insufficient actual training history.
 
 The app distinguishes actual recorded feedback from a simple Done tick. A planned session marked Done without actual duration and RPE does not count as measured training history. These thresholds are conservative product heuristics, not validated medical or physiological decision rules. Recommendations do not diagnose fatigue or injury, and users retain control of all calendar changes.
+
+
+## Weekly plan audit
+
+The weekly calendar includes a separate plan audit. It checks for adjacent RPE 7+ days, three or more hard days, training frequency above the selected weekly target, no full rest day, planned duration above the weekly time budget and generated sessions outside selected availability. Recurring sport commitments are included without duplicating a matching calendar item. Completed planned sessions use actual duration and RPE when recorded. The audit is a transparent scheduling check, not a validated fatigue score, medical assessment or proof that a week is safe.
