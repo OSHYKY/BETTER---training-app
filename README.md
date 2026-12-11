@@ -17,12 +17,17 @@ BETTER is a local-first training planner designed around real-life sport commitm
 - Manual performance benchmark log with date, test, result, unit and notes; BETTER compares only matching test names and units.
 - Progression guidance checks for high-effort fixed sport commitments near the next planned quality session, alongside recent recovery and completed-session feedback.
 - Browser-local storage and JSON backup export/import.
+- Offline Strava CSV activity import with duplicate detection and clearly marked estimated RPE; no API credentials or backend required.
 - Offline app shell through the service worker.
 - Existing interval timer remains available at interval.html.
 
 ## Run locally
 
 Serve the repository over HTTP (for example, use VS Code Live Server or Python's local HTTP server), then open the root page. Browser storage is local to that browser and device. Export a backup before clearing browser data or moving devices.
+
+## Strava CSV import
+
+Export your activity history from Strava and import the CSV in Session log. BETTER reads activity date, name, type and moving time (or elapsed time), skips duplicates and labels imported RPE as estimated. It does not connect to Strava or upload the file. Edit an imported session to replace the estimate with your actual perceived effort.
 
 ## Data and privacy
 
@@ -50,6 +55,7 @@ The calendar audits consecutive hard days, three or more hard days, frequency ab
 - js/workout-builder.js — reusable workout templates and scheduling
 - js/training-engine.js — training-load and recovery analysis
 - js/plan-audit-engine.js — weekly schedule conflict and time-budget audit
+- js/strava-import.js — local Strava CSV parser and duplicate detection
 - js/app.js — interval timer logic
 - css/planner.css — planner styles
 - css/builder.css — workout designer styles
