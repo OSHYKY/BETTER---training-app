@@ -13,7 +13,7 @@ BETTER is a local-first training planner designed around real-life sport commitm
 - Recovery check-ins for fatigue, sleep quality, leg freshness and actual sleep duration in hours.
 - Daily custom habit tracker with per-day completion checkboxes and saved history.
 - Analytics with selectable 7-, 14-, 30- and 90-day recovery graphs, plus weekly training-load bars that separate completed load from remaining pre-programmed activities and RPE-band counts that distinguish actual from planned sessions.
-- Descriptive workload trends, transparent daily readiness prompts and an automatic weekly review. These are not validated medical or injury-risk scores.
+- Descriptive workload trends, transparent daily readiness prompts, an automatic weekly review and a weekly plan audit for hard-day spacing, rest days, frequency, availability and time budget. These are not validated medical or injury-risk scores.
 - Manual performance benchmark log with date, test, result, unit and notes; BETTER compares only matching test names and units.
 - Progression guidance checks for high-effort fixed sport commitments near the next planned quality session, alongside recent recovery and completed-session feedback.
 - Browser-local storage and JSON backup export/import.
@@ -27,6 +27,10 @@ Serve the repository over HTTP (for example, use VS Code Live Server or Python's
 ## Data and privacy
 
 BETTER stores training data in this browser's local storage. There is no Strava connection or external account sync. Export a JSON backup to move data between devices.
+
+## Weekly plan audit
+
+The calendar audits consecutive hard days, three or more hard days, frequency above the selected target, weeks with no full rest day, weekly time-budget overruns and generated sessions outside selected availability. Recurring commitments are included without duplicating matching calendar items. This is a scheduling check, not a validated fatigue score or medical assessment.
 
 ## Training intelligence
 
@@ -45,6 +49,7 @@ BETTER stores training data in this browser's local storage. There is no Strava 
 - js/planner.js — calendar, logging, recovery, habits, analytics and local persistence
 - js/workout-builder.js — reusable workout templates and scheduling
 - js/training-engine.js — training-load and recovery analysis
+- js/plan-audit-engine.js — weekly schedule conflict and time-budget audit
 - js/app.js — interval timer logic
 - css/planner.css — planner styles
 - css/builder.css — workout designer styles
