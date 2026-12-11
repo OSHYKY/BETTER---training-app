@@ -1,21 +1,39 @@
 # Training Algorithm
 
 ## Inputs
-1. Race Date
-2. Available Days
-3. Available Hours
-4. Existing Activities
 
-## Processing
-1. Calculate weeks until race.
-2. Determine training phase.
-3. Generate suitable session types.
-4. Check fatigue score.
-5. Reduce load if fatigue threshold exceeded.
-6. Display calendar.
+1. Target event date or season events
+2. Available training days
+3. Weekly training-hour budget
+4. Existing recurring sport and other commitments
+5. Training ambition and (when supplied) age
 
-## Phase Rules
-12+ weeks = Base
-6-12 weeks = Build
-2-6 weeks = Race Specific
-0-2 weeks = Taper
+## Weekly time budget
+
+The planner subtracts the duration of recurring commitments from the weekly hour budget, then divides the remaining minutes across the selected training days that are not already occupied by fixed commitments. It rounds down, so generated training sessions do not exceed the remaining weekly time budget. If fixed commitments use all available hours, no additional training sessions are generated.
+
+The selected days are availability constraints, not a requirement to train on every day. BETTER currently places at most one generated session on each available, unoccupied day; review the schedule and leave recovery time where needed.
+
+## Event phases
+
+The planner uses the following simple scheduling windows relative to the Monday starting a plan week:
+
+- 0–7 days until the next event: Race week
+- 8–21 days: Taper
+- 22–56 days: Specific build
+- More than 56 days or no upcoming event: Base building
+- An event in the previous seven days, when another event is not within the next seven days: Post-event recovery
+
+An imminent event takes priority over the post-event phase. These are app heuristics for organising a calendar, not universal training prescriptions or scientifically validated phase boundaries.
+
+## Session placement
+
+1. Fixed sport commitments are placed first and are not overwritten by generated training.
+2. High-effort fixed commitments (RPE 7 or higher) block the same day and adjacent days from quality-session placement.
+3. The planner selects zero, one or two quality sessions according to the number of available training days and event phase. Under-18 profiles are capped at one quality session per week as a conservative app safeguard.
+4. Remaining available days are assigned easy skills, endurance or strength sessions using simple placement rules.
+5. Review the generated plan against actual fatigue, other sport, health, experience and coach guidance. BETTER does not automatically prescribe or diagnose training readiness.
+
+## Training load
+
+Session load is estimated as duration in minutes multiplied by session RPE. Completed work and remaining scheduled work are shown separately. A scheduled item linked to a logged session is counted once, not twice. Forecast load is an estimate and is not a direct measurement of physiological fatigue or injury risk.
