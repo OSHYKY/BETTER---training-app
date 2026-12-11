@@ -59,3 +59,8 @@ The app distinguishes actual recorded feedback from a simple Done tick. A planne
 ## Weekly plan audit
 
 The weekly calendar includes a separate plan audit. It checks for adjacent RPE 7+ days, three or more hard days, training frequency above the selected weekly target, no full rest day, planned duration above the weekly time budget and generated sessions outside selected availability. Recurring sport commitments are included without duplicating a matching calendar item. Completed planned sessions use actual duration and RPE when recorded. The audit is a transparent scheduling check, not a validated fatigue score, medical assessment or proof that a week is safe.
+
+
+## Strava CSV activity import
+
+The optional local CSV importer accepts Strava-style activity exports with Activity Date, Activity Name, Activity Type and Moving Time (falling back to Elapsed Time). It handles quoted CSV fields, maps common activity types, skips invalid rows and deduplicates against existing sessions by date, name and duration. The user chooses an estimated RPE for imported activities. Imports are marked estimated and are excluded from progression and actual-feedback intelligence until edited with real session feedback. Files are processed in the browser and are not sent to a backend.
