@@ -37,3 +37,20 @@ An imminent event takes priority over the post-event phase. These are app heuris
 ## Training load
 
 Session load is estimated as duration in minutes multiplied by session RPE. Completed work and remaining scheduled work are shown separately. A scheduled item linked to a logged session is counted once, not twice. Forecast load is an estimate and is not a direct measurement of physiological fatigue or injury risk.
+
+
+## Training intelligence
+
+The separate training-intelligence engine reviews the previous 28 days of actual recorded sessions, including session type, duration, RPE, active training days and recent load. It also compares planned-session completion over the previous 14 days and checks the latest recovery check-in from the previous three calendar days.
+
+Recommendations are prioritised in this order:
+
+1. **Recover** when at least two of fatigue (4/5 or higher), sleep quality (2/5 or lower) and leg freshness (2/5 or lower) are flagged. If a future quality session exists, the user may choose to reduce its duration by approximately 20%; this is not applied automatically.
+2. **Reschedule** when a fixed activity at RPE 7 or higher is scheduled within one calendar day of the next quality session, including a commitment scheduled for today.
+3. **Reduce / hold** when at least two of the three latest actual sessions were at least two RPE points harder than planned.
+4. **Replace / simplify** when fewer than half of at least four planned sessions due in the previous 14 days were completed.
+5. **Reduce / hold** when the latest seven-day actual load exceeds 1.5 times the previous three-week average weekly load.
+6. **Keep** when at least three actual sessions exist and none of the preceding rules trigger; this is not proof of full recovery.
+7. **Build baseline** when there is insufficient actual training history.
+
+The app distinguishes actual recorded feedback from a simple Done tick. A planned session marked Done without actual duration and RPE does not count as measured training history. These thresholds are conservative product heuristics, not validated medical or physiological decision rules. Recommendations do not diagnose fatigue or injury, and users retain control of all calendar changes.
