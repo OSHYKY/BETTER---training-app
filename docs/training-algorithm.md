@@ -12,7 +12,7 @@
 
 The planner subtracts the duration of recurring commitments from the weekly hour budget, then divides the remaining minutes across the selected training days that are not already occupied by fixed commitments. It rounds down, so generated training sessions do not exceed the remaining weekly time budget. If fixed commitments use all available hours, no additional training sessions are generated.
 
-The selected days are availability constraints, not a requirement to train on every day. BETTER currently places at most one generated session on each available, unoccupied day; review the schedule and leave recovery time where needed.
+BETTER currently places one generated session on each selected day that is not occupied by a fixed commitment, provided there is weekly time budget remaining. This means selecting many available days can produce a high-frequency plan; remove days from the selection or edit the calendar if that does not match the athlete's intended training frequency. Availability and willingness to train should ideally be separate settings in a future planner revision.
 
 ## Event phases
 
