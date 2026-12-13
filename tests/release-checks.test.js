@@ -17,7 +17,7 @@ test("every service-worker app-shell asset exists",()=>{
 test("service worker does not clear unrelated origin caches or cache cross-origin responses",()=>{
   const source=fs.readFileSync(path.join(root,"sw.js"),"utf8");
   assert.match(source,/key\.startsWith\(CACHE_PREFIX\)/);
-  assert.match(source,/key===LEGACY_CACHE/);
+  assert.match(source,/LEGACY_CACHES\.includes\(key\)/);
   assert.match(source,/url\.origin!==self\.location\.origin/);
   assert.match(source,/response&&response\.ok/);
 });
