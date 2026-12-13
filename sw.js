@@ -1,10 +1,10 @@
 "use strict";
 const CACHE="better-training-app-v20";
 const CACHE_PREFIX="better-training-app-";
-const LEGACY_CACHE="better-training-v19";
+const LEGACY_CACHES=["better-training-v14","better-training-v15","better-training-v16","better-training-v17","better-training-v18","better-training-v19"];
 const ASSETS=["./","./index.html","./privacy.html","./css/planner.css","./js/planner.js","./js/training-engine.js","./js/progression-engine.js","./js/training-intelligence-engine.js","./js/plan-audit-engine.js","./js/strava-import.js","./js/sleep-engine.js","./workouts.html","./workout-builder.html","./css/builder.css","./js/workout-builder.js","./css/workouts.css","./js/workouts.js","./interval.html","./css/styles.css","./js/app.js","./manifest.json","./icons/icon.svg"];
 self.addEventListener("install",event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()));});
-self.addEventListener("activate",event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>(key.startsWith(CACHE_PREFIX)||key===LEGACY_CACHE)&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim()));});
+self.addEventListener("activate",event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>(key.startsWith(CACHE_PREFIX)||LEGACY_CACHES.includes(key))&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim()));});
 self.addEventListener("fetch",event=>{
   const request=event.request;
   if(request.method!=="GET")return;
