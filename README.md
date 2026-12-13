@@ -62,6 +62,10 @@ The calendar audits consecutive hard days, three or more hard days, frequency ab
 - css/styles.css — interval timer styles
 - sw.js — offline app-shell caching
 
+## Release readiness
+
+Before announcing a release, confirm the latest GitHub Actions run is green, test the site on a real phone and desktop browser, verify the service worker update/offline flow, and confirm backup export/import using a throwaway test profile. The app is local-first and does not provide account sync or a hosted backup. See [Privacy & data](privacy.html).
+
 ## Automated checks
 
 Run `npm test` with Node.js 20 or newer. GitHub Actions runs the same checks on pushes and pull requests to `main`. The release checks verify the offline asset list, service-worker cache isolation, page metadata, local asset references and manifest validity. Training and fatigue indicators are tracking aids, not medical advice or injury predictions.
