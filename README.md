@@ -64,4 +64,8 @@ The calendar audits consecutive hard days, three or more hard days, frequency ab
 
 ## Automated checks
 
-Run npm test with Node.js 20 or newer. Training and fatigue indicators are tracking aids, not medical advice or injury predictions.
+Run `npm test` with Node.js 20 or newer. GitHub Actions runs the same checks on pushes and pull requests to `main`. The release checks verify the offline asset list, service-worker cache isolation, page metadata, local asset references and manifest validity. Training and fatigue indicators are tracking aids, not medical advice or injury predictions.
+
+## Privacy
+
+See [Privacy & data](privacy.html). Training records are stored in browser local storage; CSV imports are parsed locally; JSON backups are exported by the browser. The static hosting provider may process ordinary technical request information.
