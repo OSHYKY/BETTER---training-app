@@ -7,7 +7,7 @@
   "orientation": "portrait",
   "background_color": "#0b0d10",
   "theme_color": "#0b0d10",
-  "description": "Local-first XC training planner and interval coach.",
+  "description": "Local-first multi-sport training planner, workout designer and interval coach.",
   "icons": [
     {
       "src": "icons/icon.svg",
